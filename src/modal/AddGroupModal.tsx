@@ -54,33 +54,24 @@ export default function AddGroupModal({
     }
   }, [visible, initialName, initialDescription]);
 
-  const validateForm = () => {
-    let isValid = true;
+const validateForm = () => {
+  let isValid = true;
 
-    setNameError("");
-    setDescriptionError("");
+  setNameError("");
+  setDescriptionError("");
 
-    if (!groupName.trim()) {
-      setNameError("Group name is required");
-      isValid = false;
-    }
-
-    if (!description.trim()) {
-      setDescriptionError("Description is required");
-      isValid = false;
-    }
-
-    return isValid;
-  };
+  if (!groupName.trim()) {
+    setNameError("Group name is required");
+    isValid = false;
+  }
+  return isValid;
+};
 
   const handleSubmit = async () => {
     Keyboard.dismiss();
-
     if (!validateForm()) return;
-
     try {
       setIsSubmitting(true);
-
       const payload = {
         name: groupName.trim(),
         description: description.trim(),
