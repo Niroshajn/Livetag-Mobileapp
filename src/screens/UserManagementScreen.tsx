@@ -213,7 +213,7 @@ export default function UserManagementScreen() {
   };
 
   return (
-    <View className="flex-1 bg-gray-50 dark:bg-black px-4 pt-4">
+    <View className="flex-1 bg-gray-50 dark:bg-black px-4 pt-14">
 
       <Text className="text-2xl font-bold text-gray-900 dark:text-white mb-5">
         User Management

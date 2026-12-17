@@ -44,14 +44,18 @@ export default function PasswordModal({ onSave, onCancel }: Props) {
           Current Password
         </Text>
         <View className="relative mb-3">
-          <TextInput
-            placeholder="Enter current password"
-            placeholderTextColor="#9CA3AF"
-            secureTextEntry={!showCurrentPass}
-            value={currentPassword}
-            onChangeText={setCurrentPassword}
-            className="border border-gray-200 dark:border-gray-700 px-3 py-3 rounded-lg pr-10"
-          />
+        <TextInput
+  placeholder="Enter current password"
+  placeholderTextColor="#9CA3AF"
+  secureTextEntry={!showCurrentPass}
+  value={currentPassword}
+  onChangeText={setCurrentPassword}
+  selectionColor="#3B82F6"
+  className="border border-gray-200 dark:border-gray-700
+    bg-white dark:bg-[#252525]
+    text-gray-900 dark:text-white
+    px-3 py-3 rounded-lg pr-10"
+/>
 
           <Pressable
             onPress={() => setShowCurrentPass(!showCurrentPass)}
@@ -69,14 +73,18 @@ export default function PasswordModal({ onSave, onCancel }: Props) {
           New Password
         </Text>
         <View className="relative">
-          <TextInput
-            placeholder="Enter new password"
-            placeholderTextColor="#9CA3AF"
-            secureTextEntry={!showNewPass}
-            value={newPassword}
-            onChangeText={setNewPassword}
-            className="border border-gray-200 dark:border-gray-700 px-3 py-3 rounded-lg pr-10"
-          />
+        <TextInput
+  placeholder="Enter new password"
+  placeholderTextColor="#9CA3AF"
+  secureTextEntry={!showNewPass}
+  value={newPassword}
+  onChangeText={setNewPassword}
+  selectionColor="#3B82F6"
+  className="border border-gray-200 dark:border-gray-700
+    bg-white dark:bg-[#252525]
+    text-gray-900 dark:text-white
+    px-3 py-3 rounded-lg pr-10"
+/>
 
           <Pressable
             onPress={() => setShowNewPass(!showNewPass)}

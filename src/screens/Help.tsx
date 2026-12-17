@@ -5,7 +5,10 @@ import {
   ScrollView,
   TextInput,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
+import { Linking } from "react-native";
 import Text from "../components/AppText";
 import {
   HelpCircle,
@@ -138,17 +141,34 @@ export default function HelpScreen() {
   };
 
   return (
-    <Layout>
-      <ScrollView className="flex-1 bg-white dark:bg-[#1a1a1a]  p-4">
+  <Layout>
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={0}
+    >
+      <ScrollView
+        className="flex-1 bg-white dark:bg-[#1a1a1a]"
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        contentContainerStyle={{
+          paddingHorizontal: 16,
+          paddingBottom: 40,
+          flexGrow: 1,
+        }}
+      >
         {/* HEADER */}
         <View className="flex-row items-center gap-3 mt-6 mb-5">
           <View className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl items-center justify-center">
             <HelpCircle size={22} color="#3b82f6" />
           </View>
+
           <View>
             <Text className="text-xl font-bold text-gray-900 dark:text-white">
               Help Center
             </Text>
+
             <Text className="text-gray-500 text-sm">
               Find answers or contact us
             </Text>
@@ -157,20 +177,29 @@ export default function HelpScreen() {
 
         {/* FAQ */}
         <View className="bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-gray-700 rounded-xl p-4">
+
           {/* CATEGORY */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+          >
             <View className="flex-row gap-2 mb-4">
               {categories.map((c) => (
                 <TouchableOpacity
                   key={c.name}
                   onPress={() => setCategory(c.name)}
-                  className={`px-3 py-1.5 rounded-full flex-row items-center gap-1 ${category === c.name
-                      ? "bg-blue-100"
-                      : "bg-gray-200"
-                    }`}
+                  className={`px-3 py-1.5 rounded-full flex-row items-center gap-1 ${
+                    category === c.name
+                      ? "bg-blue-100 dark:bg-blue-900/40"
+                      : "bg-gray-200 dark:bg-gray-800"
+                  }`}
                 >
-                  <c.icon size={14} />
-                  <Text>{c.name}</Text>
+                  <c.icon size={14} color="#3b82f6" />
+
+                  <Text className="text-gray-800 dark:text-gray-200">
+                    {c.name}
+                  </Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -178,26 +207,31 @@ export default function HelpScreen() {
 
           {/* FAQ LIST */}
           {filtered.map((faq, index) => (
-            <View key={index} className=" border border-gray-300 dark:border-gray-700 rounded-lg mb-2">
+            <View
+              key={`${faq.category}-${faq.question}`}
+              className="border border-gray-300 dark:border-gray-700 rounded-lg mb-2"
+            >
               <TouchableOpacity
                 onPress={() =>
                   setExpanded(expanded === index ? null : index)
                 }
-                className="flex-row justify-between p-3"
+                className="flex-row items-center justify-between p-3"
+                activeOpacity={0.7}
               >
                 <Text className="flex-1 text-gray-800 dark:text-gray-100">
                   {faq.question}
                 </Text>
+
                 {expanded === index ? (
-                  <ChevronUp />
+                  <ChevronUp size={20} color="#9CA3AF" />
                 ) : (
-                  <ChevronDown />
+                  <ChevronDown size={20} color="#9CA3AF" />
                 )}
               </TouchableOpacity>
 
               {expanded === index && (
                 <View className="px-3 pb-3">
-                  <Text className="text-gray-800 dark:text-gray-100 text-sm">
+                  <Text className="text-gray-800 dark:text-gray-100 text-sm leading-6">
                     {faq.answer}
                   </Text>
                 </View>
@@ -207,69 +241,93 @@ export default function HelpScreen() {
         </View>
 
         {/* CONTACT FORM */}
-        <View  className="bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-gray-700 rounded-xl p-4 mt-4">
+        <View className="bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-gray-700 rounded-xl p-4 mt-4">
 
           {submitted ? (
             <View className="items-center py-6">
               <CheckCircle size={40} color="green" />
-              <Text className="mt-3">Message Sent!</Text>
+
+              <Text className="mt-3 text-gray-900 dark:text-white font-semibold">
+                Message Sent!
+              </Text>
+
               <TouchableOpacity
                 onPress={resetForm}
-                className="mt-4 bg-gray-300 dark:bg-gray-100 px-4 py-2 rounded"
+                className="mt-4 bg-gray-300 dark:bg-gray-700 px-4 py-2 rounded-lg"
               >
-                <Text>Send Again</Text>
+                <Text className="text-gray-900 dark:text-white">
+                  Send Again
+                </Text>
               </TouchableOpacity>
             </View>
           ) : (
             <>
+              {/* NAME */}
               <TextInput
                 placeholder="Name *"
                 placeholderTextColor="#9CA3AF"
-                className="border border-gray-300 dark:border-gray-700 
-               bg-white dark:bg-[#1a1a1a] 
-               text-black dark:text-white 
-               p-3 rounded-lg mb-2 p-2"
-                onChangeText={(t) => setForm({ ...form, name: t })}
+                value={form.name}
+                returnKeyType="next"
+                onChangeText={(t) =>
+                  setForm((prev) => ({ ...prev, name: t }))
+                }
+                className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-black dark:text-white p-3 rounded-lg mb-3"
               />
 
+              {/* EMAIL */}
               <TextInput
                 placeholder="Email *"
                 placeholderTextColor="#9CA3AF"
-                className="border border-gray-300 dark:border-gray-700 
-               bg-white dark:bg-[#1a1a1a]  
-               text-black dark:text-white 
-               p-3 rounded-lg mb-2 p-2"
-                onChangeText={(t) => setForm({ ...form, email: t })}
+                value={form.email}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+                returnKeyType="next"
+                onChangeText={(t) =>
+                  setForm((prev) => ({ ...prev, email: t }))
+                }
+                className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-black dark:text-white p-3 rounded-lg mb-3"
               />
 
+              {/* SUBJECT */}
               <TextInput
                 placeholder="Subject"
                 placeholderTextColor="#9CA3AF"
-                className="border border-gray-300 dark:border-gray-700 
-               bg-white dark:bg-[#1a1a1a] 
-               text-black dark:text-white 
-               p-3 rounded-lg mb-2 p-2"
-                onChangeText={(t) => setForm({ ...form, subject: t })}
+                value={form.subject}
+                returnKeyType="next"
+                onChangeText={(t) =>
+                  setForm((prev) => ({ ...prev, subject: t }))
+                }
+                className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-black dark:text-white p-3 rounded-lg mb-3"
               />
 
+              {/* MESSAGE */}
               <TextInput
                 placeholder="Message *"
                 placeholderTextColor="#9CA3AF"
+                value={form.message}
                 multiline
                 numberOfLines={4}
-                className="border border-gray-300 dark:border-gray-700 
-               bg-white dark:bg-[#1a1a1a] 
-               text-black dark:text-white 
-               p-3 rounded-lg mb-3 p-2"
-                onChangeText={(t) => setForm({ ...form, message: t })}
+                textAlignVertical="top"
+                onChangeText={(t) =>
+                  setForm((prev) => ({ ...prev, message: t }))
+                }
+                style={{ minHeight: 110 }}
+                className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-black dark:text-white p-3 rounded-lg mb-3"
               />
 
+              {/* SEND BUTTON */}
               <TouchableOpacity
                 onPress={handleSubmit}
-                className="bg-blue-600 py-3 rounded-lg flex-row justify-center items-center"
+                disabled={loading}
+                activeOpacity={0.8}
+                className={`bg-blue-600 py-3 rounded-lg flex-row justify-center items-center ${
+                  loading ? "opacity-60" : ""
+                }`}
               >
                 <Send color="white" size={16} />
-                <Text className="text-white ml-2">
+
+                <Text className="text-white ml-2 font-semibold">
                   {loading ? "Sending..." : "Send Message"}
                 </Text>
               </TouchableOpacity>
@@ -278,18 +336,29 @@ export default function HelpScreen() {
         </View>
 
         {/* URGENT HELP */}
-        <View  className="bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-gray-700 rounded-xl p-4 mt-5 mb-10">
+        <View className="bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-gray-700 rounded-xl p-4 mt-5 mb-10">
+
           <View className="flex-row items-center gap-2 mb-2">
-            <Shield size={18} color="blue" />
-            <Text className="font-semibold  text-black dark:text-white ">Need urgent help?</Text>
+            <Shield size={18} color="#3b82f6" />
+
+            <Text className="font-semibold text-black dark:text-white">
+              Need urgent help?
+            </Text>
           </View>
-          <Text className="text-sm  text-black dark:text-white  mb-2">
+
+          <Text className="text-sm text-black dark:text-white mb-2">
             Contact us directly for critical issues:
           </Text>
-          <Text className="text-blue-600">support@livetag.in</Text>
+ <Text
+    className="text-blue-500 underline"
+    onPress={() => Linking.openURL("https://support.livetag.in")}
+  >
+    support@livetag.in
+  </Text>
         </View>
 
       </ScrollView>
-    </Layout>
-  );
+    </KeyboardAvoidingView>
+  </Layout>
+);
 }

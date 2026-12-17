@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from "react";
-
 import {
   View,
   FlatList,
@@ -8,11 +7,8 @@ import {
   Image,
   Alert,
 } from "react-native";
-
 import Text from "../components/AppText";
-
 import { useRoute, useNavigation } from "@react-navigation/native";
-
 import {
   Pencil,
   Trash2,
@@ -23,17 +19,12 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react-native";
-
 import apiClient from "../lib/api";
-
 import SelectPluginModal from "../modal/SelectPluginModal";
 import PlaylistItemModal from "../modal/PlaylistItemModal";
 import AppLayout from "./Layout";
 import DeleteModal from "../modal/DeleteModal";
-
 import type { PlaylistItem, PlaylistItemApi } from "../types/Playlist";
-
-/* ================= INTERFACES ================= */
 
 interface Plugin {
   pluginId: string;
@@ -60,15 +51,11 @@ interface PluginListResponse {
   data: Plugin[];
 }
 
-/* ================= REFRESH DISPLAY HELPER ================= */
-
 function formatRefreshInterval(value: string | number | undefined): string {
   if (value === undefined || value === null || value === "") {
     return "Not set";
   }
-
   const stringValue = String(value).trim();
-
   // Already in the format returned by tenant-config.
   if (/^\d+\s*(min|hr|d)$/i.test(stringValue)) {
     return stringValue;

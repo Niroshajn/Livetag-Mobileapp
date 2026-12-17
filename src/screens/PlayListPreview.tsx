@@ -1954,13 +1954,16 @@ case "stat": {
 
   if (loading || !plugin) {
     return (
-      <View className="flex-1 items-center justify-center bg-white">
-        <ActivityIndicator size="large" />
-
-        <Text className="mt-3 text-[14px] text-[#666666]">
-          Loading playground...
-        </Text>
-      </View>
+      <View className="flex-1 items-center justify-center bg-[#f5f5f5] dark:bg-[#111111]">
+             <ActivityIndicator
+               size="large"
+               color={isDark ? "#60A5FA" : "#1683ff"}
+             />
+     
+             <Text className="mt-3 text-sm text-[#666666] dark:text-gray-300">
+               Loading PluginIDE...
+             </Text>
+        </View>
     );
   }
 

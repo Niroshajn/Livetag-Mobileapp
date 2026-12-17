@@ -1,5 +1,4 @@
 import React, { useCallback, useState } from "react";
-
 import {
   View,
   FlatList,
@@ -9,7 +8,6 @@ import {
   Alert,
   DeviceEventEmitter,
 } from "react-native";
-
 import {
   Folder,
   Monitor,
@@ -20,9 +18,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react-native";
-
 import { useFocusEffect } from "@react-navigation/native";
-
 import Text from "../components/AppText";
 import api from "../lib/api";
 import AppLayout from "./Layout";
@@ -54,17 +50,12 @@ interface GroupsResponse {
 
 export default function GroupDevices({ navigation }: any) {
   // ADMIN CONTEXT
-
   const { canManageGroups, loading: adminLoading } = useAdmin();
-
-  // GROUPS
 
   const [groups, setGroups] = useState<Group[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-
   // PAGINATION
-
   const [page, setPage] = useState(1);
   const [meta, setMeta] = useState<GroupsResponse["meta"] | null>(null);
 
