@@ -60,7 +60,6 @@ export default function GroupDevices({ navigation }: any) {
   const [meta, setMeta] = useState<GroupsResponse["meta"] | null>(null);
 
   // ADD GROUP MODAL
-
   const [showCreateModal, setShowCreateModal] = useState(false);
 
   // EDIT GROUP MODAL

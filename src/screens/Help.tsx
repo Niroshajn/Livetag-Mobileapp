@@ -120,25 +120,60 @@ export default function HelpScreen() {
       ? faqs
       : faqs.filter((f) => f.category === category);
 
-  const handleSubmit = () => {
-    if (!form.name || !form.email || !form.message) {
-      Alert.alert("Error", "Please fill required fields");
-      return;
-    }
+ const handleSubmit = () => {
+  // Check required fields
+  if (
+    !form.name.trim() ||
+    !form.email.trim() ||
+    !form.message.trim()
+  ) {
+    Alert.alert("Error", "Please fill all required fields.");
+    return;
+  }
 
-    setLoading(true);
+  // Email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      Alert.alert("Success", "Message sent!");
-    }, 1500);
-  };
+  if (!emailRegex.test(form.email.trim())) {
+    Alert.alert(
+      "Invalid Email",
+      "Please enter a valid email address."
+    );
+    return;
+  }
+
+  setLoading(true);
+
+  setTimeout(() => {
+    setLoading(false);
+    setSubmitted(true);
+
+    Alert.alert("Success", "Message sent!");
+  }, 1500);
+};
 
   const resetForm = () => {
     setForm({ name: "", email: "", subject: "", message: "" });
     setSubmitted(false);
   };
+const openEmail = async () => {
+  const email = "support@livetag.in";
+
+  try {
+    const url = `mailto:${email}?subject=${encodeURIComponent(
+      "Livetag Support"
+    )}`;
+
+    await Linking.openURL(url);
+  } catch (error) {
+    console.error("Email opening error:", error);
+
+    Alert.alert(
+      "Unable to open email",
+      "Please install or configure Gmail or another email application."
+    );
+  }
+};
 
   return (
   <Layout>
@@ -340,7 +375,6 @@ export default function HelpScreen() {
 
           <View className="flex-row items-center gap-2 mb-2">
             <Shield size={18} color="#3b82f6" />
-
             <Text className="font-semibold text-black dark:text-white">
               Need urgent help?
             </Text>
@@ -349,14 +383,18 @@ export default function HelpScreen() {
           <Text className="text-sm text-black dark:text-white mb-2">
             Contact us directly for critical issues:
           </Text>
- <Text
-    className="text-blue-500 underline"
-    onPress={() => Linking.openURL("https://support.livetag.in")}
-  >
-    support@livetag.in
-  </Text>
+  <TouchableOpacity
+             onPress={openEmail}
+             accessibilityRole="link"
+             accessibilityLabel="Email support@livetag.in"
+             className="self-start py-1"
+             activeOpacity={0.7}
+           >
+             <Text className="text-base text-blue-600 dark:text-blue-400">
+              support@livetag.in
+             </Text>
+           </TouchableOpacity>
         </View>
-
       </ScrollView>
     </KeyboardAvoidingView>
   </Layout>

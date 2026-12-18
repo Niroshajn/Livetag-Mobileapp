@@ -58,8 +58,8 @@ const CreateUserSchema = Yup.object().shape({
 
   phoneNo: Yup.string()
     .matches(
-      /^\+91[6-9]\d{9}$/,
-      "Enter a valid 10-digit Indian mobile number with +91"
+      /^\[6-9]\d{9}$/,
+      "Enter a valid 10-digit Indian mobile number"
     )
     .required("Phone number is required"),
 
@@ -361,7 +361,7 @@ export default function CreateUserScreen() {
                       handleBlur("phoneNo"),
                       touched.phoneNo ? errors.phoneNo : undefined,
                       {
-                        placeholder: "+919876543210",
+                        placeholder: "9876543210",
                         keyboardType: "phone-pad",
                         maxLength: 13,
                       }

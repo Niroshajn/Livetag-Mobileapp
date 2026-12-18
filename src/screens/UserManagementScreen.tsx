@@ -285,19 +285,6 @@ export default function UserManagementScreen() {
         <View className="flex-1 bg-black/50 justify-center items-center px-5">
           <View className="bg-white dark:bg-[#1a1a1a] rounded-2xl p-5 w-full">
 
-            <View className="flex-row justify-between items-center mb-4">
-              <Text className="text-lg font-bold text-gray-900 dark:text-white">
-                Delete User
-              </Text>
-
-              <TouchableOpacity
-                onPress={() => setShowDeleteModal(false)}
-                disabled={deleting}
-              >
-                <X size={22} color="#888" />
-              </TouchableOpacity>
-            </View>
-
             <Text className="text-sm text-gray-600 dark:text-gray-300 mb-5">
               Are you sure you want to delete{" "}
               {userToDelete?.name}? This action cannot be undone.
